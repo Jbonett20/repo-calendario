@@ -63,8 +63,21 @@ require_once __DIR__ . '/../../includes/navbar.php';
 
 <div class="auth-wrapper">
     <div class="container py-5">
-        <div class="row justify-content-center">
-            <div class="col-md-6 col-lg-5">
+        <div class="row justify-content-center align-items-center g-4">
+            <div class="col-md-7 col-lg-7">
+                <section class="card mm-card shadow p-3 p-md-4" aria-labelledby="guide-title">
+                    <h2 id="guide-title" class="h4 mb-2">Conoce cómo funciona Monchomanía</h2>
+                    <p class="text-muted mb-3">Mira esta guía antes de registrarte y descubre todo lo que puedes hacer en la plataforma.</p>
+                    <div class="ratio ratio-16x9">
+                        <video class="rounded" controls playsinline preload="metadata"
+                               aria-label="Video guía de Monchomanía">
+                            <source src="<?= base_url('video/guia-monchomania.mp4') ?>" type="video/mp4">
+                            Tu navegador no permite reproducir este video.
+                        </video>
+                    </div>
+                </section>
+            </div>
+            <div class="col-md-5 col-lg-4">
                 <div class="card mm-card shadow">
                     <div class="card-body p-4 p-md-5">
                         <div class="text-center mb-4">

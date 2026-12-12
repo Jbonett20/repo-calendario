@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sección 2 · Iniciar sesión</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #14213d; background: #eef3f8; }
+    .top { height: 64px; background: #082a8c; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 56px; font-weight: 700; letter-spacing: .04em; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brandmark { width: 38px; height: 38px; border: 2px solid #fff; border-radius: 50%; display: grid; place-items: center; font-size: 21px; }
+    .tag { font-size: 13px; color: #c9dcff; }
+    .slide { height: calc(100vh - 64px); padding: 40px 64px 28px; background: linear-gradient(135deg, #f7faff, #e8efff); display: grid; grid-template-rows: auto 1fr auto; gap: 16px; }
+    .eyebrow { color: #3155b2; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 15px; }
+    .title { font-size: 40px; margin: 6px 0 0; color: #092b84; }
+    .body { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+    .card { background: #fff; border: 1px solid #dfe6f2; border-radius: 18px; padding: 24px; box-shadow: 0 12px 30px #17336a12; }
+    .mock-title { font-size: 22px; font-weight: 700; margin-bottom: 16px; }
+    .label { font-size: 13px; color: #65728c; margin: 10px 0 5px; }
+    .field { border: 1px solid #cbd4e4; border-radius: 9px; padding: 11px 14px; color: #34415d; background: #fff; font-size: 15px; }
+    .btn { display: block; text-align: center; padding: 12px; border-radius: 9px; color: #fff; background: #0b43bd; font-weight: 700; margin-top: 16px; }
+    .link { text-align: center; font-size: 14px; color: #50617b; margin-top: 12px; }
+    .center { display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+    .pill { display: inline-block; background: #e6eeff; color: #183b9c; border-radius: 999px; padding: 7px 13px; font-size: 14px; font-weight: 700; align-self: flex-start; }
+    .note { font-size: 18px; color: #596780; line-height: 1.5; margin: 0; }
+    .footer { display: flex; justify-content: space-between; color: #6b7890; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><div class="brandmark">M</div><span>MONCHOMANIA</span></div>
+    <span class="tag">GUÍA VISUAL PARA USUARIOS · SECCIÓN 2</span>
+  </header>
+  <section class="slide">
+    <div><div class="eyebrow">Paso 2</div><h1 class="title">Inicia sesión</h1></div>
+    <div class="body">
+      <div class="card">
+        <div class="mock-title">Iniciar sesión</div>
+        <div class="label">Usuario</div>
+        <div class="field">ana.perez_1</div>
+        <div class="label">Contraseña</div>
+        <div class="field">••••••••</div>
+        <div class="btn">Entrar</div>
+        <div class="link">¿No tienes cuenta? Regístrate</div>
+      </div>
+      <div class="center">
+        <div class="pill">Usa los datos de tu cuenta</div>
+        <p class="note">Escribe el usuario y la contraseña que registraste. Si agregaste un correo, también puedes usarlo para entrar.</p>
+        <p class="note">Al entrar verás el calendario de la comunidad y los módulos habilitados para tu perfil.</p>
+      </div>
+    </div>
+    <div class="footer"><span>Datos ficticios para la demostración</span><span>2 / 6</span></div>
+  </section>
+</body>
+</html>

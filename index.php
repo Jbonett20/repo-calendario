@@ -23,8 +23,19 @@ require_once __DIR__ . '/includes/navbar.php';
             <h1 class="mb-4">
                 <img src="<?= asset('img/logo.png') ?>" alt="monchomania" class="mm-hero-logo">
             </h1>
-           <p class="lead mt-3 mb-4">Espacio informativo y de convivencia para estar al día de todo lo nuestro.</p>
-            <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <p class="lead mt-3 mb-4">Espacio informativo y de convivencia para estar al día de todo lo nuestro.</p>
+            <section class="mm-landing-guide text-start mx-auto mb-4" aria-labelledby="landing-guide-title">
+                <h2 id="landing-guide-title" class="h5 mb-2">Conoce cómo funciona Monchomanía</h2>
+                <p class="text-muted mb-3">Mira la guía y descubre la plataforma antes de iniciar sesión o registrarte.</p>
+                <div class="ratio ratio-16x9">
+                    <video class="rounded" controls playsinline preload="metadata"
+                           aria-label="Video guía de Monchomanía">
+                        <source src="<?= base_url('video/guia-monchomania.mp4') ?>" type="video/mp4">
+                        Tu navegador no permite reproducir este video.
+                    </video>
+                </div>
+            </section>
+            <div class="d-grid d-sm-flex flex-wrap gap-2 gap-sm-3 justify-content-sm-center">
                 <a href="<?= base_url('modules/auth/login.php') ?>" class="btn btn-light btn-lg px-4">Iniciar Sesión</a>
                 <a href="<?= base_url('modules/auth/register.php') ?>" class="btn btn-outline-light btn-lg px-4">Registrarme</a>
                 <button type="button" class="btn btn-outline-light btn-lg px-4 js-install-app">

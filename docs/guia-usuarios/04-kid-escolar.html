@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sección 4 · Completar Kid Escolar</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #14213d; background: #eef3f8; }
+    .top { height: 64px; background: #082a8c; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 56px; font-weight: 700; letter-spacing: .04em; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brandmark { width: 38px; height: 38px; border: 2px solid #fff; border-radius: 50%; display: grid; place-items: center; font-size: 21px; }
+    .tag { font-size: 13px; color: #c9dcff; }
+    .slide { height: calc(100vh - 64px); padding: 40px 64px 28px; background: linear-gradient(135deg, #f7faff, #e8efff); display: grid; grid-template-rows: auto 1fr auto; gap: 16px; }
+    .eyebrow { color: #3155b2; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 15px; }
+    .title { font-size: 40px; margin: 6px 0 0; color: #092b84; }
+    .kid-layout { display: grid; grid-template-columns: .9fr 1.4fr; gap: 22px; align-items: center; }
+    .checklist { display: grid; gap: 13px; }
+    .item { background: #fff; border-left: 5px solid #efb333; padding: 12px 16px; border-radius: 8px; font-size: 17px; line-height: 1.4; box-shadow: 0 4px 12px #17336a0b; }
+    .card { background: #fff; border: 1px solid #dfe6f2; border-radius: 18px; padding: 22px; box-shadow: 0 12px 30px #17336a12; }
+    .mock-title { font-size: 21px; font-weight: 700; margin-bottom: 14px; }
+    .pill { display: inline-block; background: #e6eeff; color: #183b9c; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; }
+    .kid-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .child { border: 1px solid #d3dded; border-radius: 12px; padding: 13px; background: #fbfcff; }
+    .child h3 { margin: 0 0 8px; color: #0b368f; font-size: 18px; }
+    .smallfield { padding: 8px 10px; margin: 6px 0; border: 1px solid #d4dceb; border-radius: 7px; background: #fff; font-size: 14px; color: #34415d; }
+    .hint { font-size: 14px; color: #50617b; line-height: 1.45; margin-top: 12px; }
+    .footer { display: flex; justify-content: space-between; color: #6b7890; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><div class="brandmark">M</div><span>MONCHOMANIA</span></div>
+    <span class="tag">GUÍA VISUAL PARA USUARIOS · SECCIÓN 4</span>
+  </header>
+  <section class="slide">
+    <div><div class="eyebrow">Inscripción de menores</div><h1 class="title">Completa Kid Escolar</h1></div>
+    <div class="kid-layout">
+      <div class="checklist">
+        <div class="item"><b>1.</b> Confirma que eres padre, madre o responsable e ingresa tu identificación.</div>
+        <div class="item"><b>2.</b> Indica cuántos menores registrarás.</div>
+        <div class="item"><b>3.</b> Completa cada ficha: identificación única, nombre, apellidos, nacimiento y grado.</div>
+      </div>
+      <div class="card">
+        <div class="mock-title">Ejemplo con dos menores <span class="pill">DATOS FICTICIOS</span></div>
+        <div class="kid-fields">
+          <div class="child"><h3>Menor 1</h3><div class="smallfield">ID: DEMO-001</div><div class="smallfield">Valeria Demo</div><div class="smallfield">06/05/2018 · 2°</div></div>
+          <div class="child"><h3>Menor 2</h3><div class="smallfield">ID: DEMO-002</div><div class="smallfield">Mateo Demo</div><div class="smallfield">14/09/2020 · Transición</div></div>
+        </div>
+        <div class="hint">Un solo formulario incluye a todos tus menores. No se crean cuentas ni contraseñas infantiles.</div>
+      </div>
+    </div>
+    <div class="footer"><span>Los grados permitidos y las fechas dependen de la convocatoria.</span><span>4 / 6</span></div>
+  </section>
+</body>
+</html>

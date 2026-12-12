@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sección 5 · Revisar y enviar</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #14213d; background: #eef3f8; }
+    .top { height: 64px; background: #082a8c; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 56px; font-weight: 700; letter-spacing: .04em; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brandmark { width: 38px; height: 38px; border: 2px solid #fff; border-radius: 50%; display: grid; place-items: center; font-size: 21px; }
+    .tag { font-size: 13px; color: #c9dcff; }
+    .slide { height: calc(100vh - 64px); padding: 40px 64px 28px; background: linear-gradient(135deg, #f7faff, #e8efff); display: grid; grid-template-rows: auto 1fr auto; gap: 16px; }
+    .eyebrow { color: #3155b2; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 15px; }
+    .title { font-size: 40px; margin: 6px 0 0; color: #092b84; }
+    .body { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+    .card { background: #fff; border: 1px solid #dfe6f2; border-radius: 18px; padding: 24px; box-shadow: 0 12px 30px #17336a12; }
+    .mock-title { font-size: 22px; font-weight: 700; margin-bottom: 16px; }
+    .checklist { display: grid; gap: 13px; }
+    .item { background: #fff; border-left: 5px solid #efb333; padding: 12px 16px; border-radius: 8px; font-size: 17px; line-height: 1.4; box-shadow: 0 4px 12px #17336a0b; }
+    .hero { display: flex; align-items: center; justify-content: center; gap: 22px; }
+    .tile { width: 160px; height: 140px; border-radius: 20px; background: #fff; box-shadow: 0 10px 30px #17336a15; display: grid; place-items: center; text-align: center; padding: 18px; font-size: 19px; font-weight: 700; color: #173b93; }
+    .tile span { font-size: 40px; }
+    .note { font-size: 18px; color: #596780; line-height: 1.5; }
+    .footer { display: flex; justify-content: space-between; color: #6b7890; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><div class="brandmark">M</div><span>MONCHOMANIA</span></div>
+    <span class="tag">GUÍA VISUAL PARA USUARIOS · SECCIÓN 5</span>
+  </header>
+  <section class="slide">
+    <div><div class="eyebrow">Antes de enviar</div><h1 class="title">Revisa todo y envía una sola vez</h1></div>
+    <div class="body">
+      <div class="card">
+        <div class="mock-title">Lista de verificación</div>
+        <div class="checklist">
+          <div class="item">☑ Tus datos de adulto están completos.</div>
+          <div class="item">☑ Cada menor tiene documento distinto y obligatorio.</div>
+          <div class="item">☑ Revisaste fechas de nacimiento y grado.</div>
+          <div class="item">☑ La cuenta puede hacer una sola inscripción.</div>
+        </div>
+      </div>
+      <div>
+        <div class="hero"><div class="tile"><div><span>✅</span><br>Revisar</div></div><div class="tile"><div><span>📨</span><br>Enviar</div></div></div>
+        <p class="note">Después de guardar verás la confirmación. Si ya te inscribiste, el formulario no se puede volver a enviar.</p>
+      </div>
+    </div>
+    <div class="footer"><span>Datos ficticios para la demostración</span><span>5 / 6</span></div>
+  </section>
+</body>
+</html>
