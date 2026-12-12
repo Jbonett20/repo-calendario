@@ -356,6 +356,14 @@ a:hover { color: var(--mm-primary-dark); }
     font-size: 3rem;
 }
 
+.mm-landing-guide {
+    max-width: 860px;
+    padding: 1rem;
+    border-radius: var(--mm-radius);
+    background: #fff;
+    box-shadow: var(--mm-shadow);
+}
+
 /* ---------- Contenedor de autenticación ---------- */
 .auth-wrapper {
     flex: 1;

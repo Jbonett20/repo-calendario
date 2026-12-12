@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sección 1 · Crear la cuenta</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #14213d; background: #eef3f8; }
+    .top { height: 64px; background: #082a8c; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 56px; font-weight: 700; letter-spacing: .04em; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brandmark { width: 38px; height: 38px; border: 2px solid #fff; border-radius: 50%; display: grid; place-items: center; font-size: 21px; }
+    .tag { font-size: 13px; color: #c9dcff; }
+    .slide { height: calc(100vh - 64px); padding: 40px 64px 28px; background: linear-gradient(135deg, #f7faff, #e8efff); display: grid; grid-template-rows: auto 1fr auto; gap: 16px; }
+    .eyebrow { color: #3155b2; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 15px; }
+    .title { font-size: 40px; margin: 6px 0 0; color: #092b84; }
+    .body { display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px; align-items: center; }
+    .card { background: #fff; border: 1px solid #dfe6f2; border-radius: 18px; padding: 22px; box-shadow: 0 12px 30px #17336a12; }
+    .mock-title { font-size: 21px; font-weight: 700; margin-bottom: 14px; }
+    .label { font-size: 13px; color: #65728c; margin: 10px 0 4px; }
+    .field { border: 1px solid #cbd4e4; border-radius: 9px; padding: 10px 13px; color: #34415d; background: #fff; font-size: 15px; }
+    .hint { font-size: 13px; color: #50617b; margin-top: 6px; line-height: 1.4; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .checklist { display: grid; gap: 12px; }
+    .item { background: #fff; border-left: 5px solid #efb333; padding: 12px 16px; border-radius: 8px; font-size: 17px; line-height: 1.4; box-shadow: 0 4px 12px #17336a0b; }
+    .footer { display: flex; justify-content: space-between; color: #6b7890; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><div class="brandmark">M</div><span>MONCHOMANIA</span></div>
+    <span class="tag">GUÍA VISUAL PARA USUARIOS · SECCIÓN 1</span>
+  </header>
+  <section class="slide">
+    <div><div class="eyebrow">Paso 1</div><h1 class="title">Crea tu cuenta</h1></div>
+    <div class="body">
+      <div class="card">
+        <div class="mock-title">Registrarse</div>
+        <div class="row">
+          <div><div class="label">Nombre de usuario *</div><div class="field">ana.perez_1</div></div>
+          <div><div class="label">Correo (opcional)</div><div class="field">ana@example.com</div></div>
+        </div>
+        <div class="hint">Sin espacios ni tildes, todo junto. Solo letras (sin ñ), números, punto, guion y guion bajo. Entre 3 y 50 caracteres.</div>
+        <div class="row">
+          <div><div class="label">Nombre *</div><div class="field">Ana</div></div>
+          <div><div class="label">Apellidos *</div><div class="field">Pérez</div></div>
+        </div>
+        <div class="row">
+          <div><div class="label">Fecha de nacimiento *</div><div class="field">10/05/1990</div></div>
+          <div><div class="label">Contraseña *</div><div class="field">••••••••</div></div>
+        </div>
+        <div class="hint">Debes tener 18 años o más. La contraseña necesita al menos 6 caracteres.</div>
+      </div>
+      <div class="checklist">
+        <div class="item"><b>El usuario identifica tu cuenta.</b><br>Ejemplo válido: ana.perez_1</div>
+        <div class="item"><b>No uses espacios.</b><br>No se permiten tildes ni la letra ñ.</div>
+        <div class="item"><b>La cuenta es del adulto.</b><br>Los menores no crean usuario ni contraseña.</div>
+      </div>
+    </div>
+    <div class="footer"><span>Datos ficticios para la demostración</span><span>1 / 6</span></div>
+  </section>
+</body>
+</html>
