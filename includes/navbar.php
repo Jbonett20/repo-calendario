@@ -3,6 +3,8 @@
  * Barra de navegación principal.
  * Muestra u oculta módulos según rol y configuración.
  */
+require_once __DIR__ . '/../modules/kid_escolar/helpers.php';
+
 $currentUser = $currentUser ?? (is_logged_in() ? current_user() : null);
 
 $notifSinVer = 0;
@@ -53,6 +55,14 @@ if ($currentUser) {
                         </li>
                     <?php endif; ?>
 
+                    <?php if (kid_escolar_is_available()): ?>
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= base_url('modules/kid_escolar/index.php') ?>">
+                                🎒 Kid Escolar
+                            </a>
+                        </li>
+                    <?php endif; ?>
+
                     <?php if (is_admin()): ?>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" role="button"
@@ -62,6 +72,8 @@ if ($currentUser) {
                             <ul class="dropdown-menu">
                                 <li><a class="dropdown-item" href="<?= base_url('modules/admin/users.php') ?>">👥 Gestión de Usuarios</a></li>
                                 <li><a class="dropdown-item" href="<?= base_url('modules/admin/modules_config.php') ?>">🧩 Configuración de Módulos</a></li>
+                                <li><a class="dropdown-item" href="<?= base_url('modules/admin/kid_escolar_config.php') ?>">🎒 Configuración de Kid Escolar</a></li>
+                                <li><a class="dropdown-item" href="<?= base_url('modules/admin/kid_escolar_registros.php') ?>">📋 Registros de Kid Escolar</a></li>
                                 <li><a class="dropdown-item" href="<?= base_url('modules/events/index.php') ?>">📌 Eventos y Reuniones</a></li>
                             </ul>
                         </li>
