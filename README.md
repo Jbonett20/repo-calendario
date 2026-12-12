@@ -32,6 +32,8 @@ periódicamente.
    > Si no tienes Composer, la app funciona igualmente gracias al cargador `.env` de respaldo.
 3. Crea la base de datos importando `schema.sql` en phpMyAdmin
    (`http://localhost/phpmyadmin` → pestaña **Importar** → elegir `schema.sql`).
+   Esto es solo para una base nueva: el esquema contiene instrucciones `DROP TABLE`
+   y no debe importarse completo sobre una base con datos existentes.
 4. Configura el archivo `.env` con tus credenciales (ver sección siguiente).
 5. Abre en el navegador:
    ```
@@ -94,7 +96,29 @@ APP_TIMEZONE=America/Bogota
    Si no hay SSH, ejecuta `composer install` en local y sube la carpeta `vendor/` completa.
 3. **Crear la BD:** en *hPanel → Bases de datos MySQL* crea una base de datos y un usuario,
    anota host/nombre/usuario/contraseña y ponlos en `.env`.
-4. **Importar `schema.sql`:** *hPanel → phpMyAdmin → Importar*.
+4. **Actualizar la base de datos:**
+   - En una base nueva, importa `schema.sql` desde *hPanel → phpMyAdmin → Importar*.
+   - En una instalación existente, primero realiza un respaldo. No importes el archivo completo:
+     sus instrucciones `DROP TABLE` borrarían las tablas actuales. En phpMyAdmin selecciona la
+     base existente y ejecuta únicamente los bloques de Kid Escolar de `schema.sql`: las tres
+     tablas y la fila inicial de configuración (sección `Kid Escolar: configuración, inscripciones
+     y menores`), y luego las semillas del módulo y sus permisos (sección `Kid Escolar queda
+     oculto para usuarios...`). Estos bloques usan `CREATE TABLE IF NOT EXISTS` y no reinician
+     inscripciones ni permisos que ya existan. El usuario inicia sesión con su cuenta existente;
+     Kid Escolar no crea cuentas ni contraseñas para los menores, y cada cuenta puede inscribirse
+     una sola vez. Si `kid_escolar_inscripciones` ya existía de una versión anterior del módulo,
+     comprueba primero que no haya inscripciones duplicadas por usuario:
+     ```sql
+     SELECT id_usuario, COUNT(*) AS cantidad
+       FROM kid_escolar_inscripciones
+      GROUP BY id_usuario
+     HAVING COUNT(*) > 1;
+     ```
+     Resuelve cualquier duplicado antes de ejecutar
+     `ALTER TABLE kid_escolar_inscripciones ADD UNIQUE KEY uq_kid_escolar_inscripciones_usuario (id_usuario);`.
+     No ejecutes ese `ALTER TABLE` si la tabla acaba de crearse con el bloque actualizado de `schema.sql`.
+     El superadministrador puede exportar desde los registros un CSV compatible con Excel, con una fila
+     por menor y el usuario y responsable que lo inscribieron.
 5. **Permisos de escritura:** la carpeta `uploads/` (y `uploads/profiles`, `uploads/news`, `uploads/posts`)
    debe tener permisos de escritura (755/775 normalmente es suficiente).
 6. **Accede** a tu dominio y entra con `admin@monchomania.com` / `admin123`.
