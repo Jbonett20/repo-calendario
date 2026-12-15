@@ -3,14 +3,14 @@ require_once __DIR__ . '/../../includes/auth_middleware.php';
 require_once __DIR__ . '/helpers.php';
 
 $pdo = Database::connection();
-$config = kid_escolar_config();
-if (!kid_escolar_is_available($config)) {
-    flash('error', 'Kid Escolar no está disponible actualmente.');
+$config = kit_escolar_config();
+if (!kit_escolar_is_available($config)) {
+    flash('error', 'Kit Escolar no está disponible actualmente.');
     redirect('modules/calendar/index.php');
 }
 
 $existingEnrollmentStatement = $pdo->prepare(
-    'SELECT id FROM kid_escolar_inscripciones WHERE id_usuario = ? LIMIT 1'
+    'SELECT id FROM kit_escolar_inscripciones WHERE id_usuario = ? LIMIT 1'
 );
 $existingEnrollmentStatement->execute([(int) $user['id']]);
 $existingEnrollment = $existingEnrollmentStatement->fetch() ?: null;
@@ -18,7 +18,7 @@ $existingChildren = [];
 if ($existingEnrollment) {
     $existingChildrenStatement = $pdo->prepare(
         'SELECT nombre, apellidos, grado
-           FROM kid_escolar_menores
+           FROM kit_escolar_menores
           WHERE id_inscripcion = ?
           ORDER BY id'
     );
@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verify_csrf_request()) {
         $errors[] = 'Token de seguridad inválido. Recarga la página e inténtalo de nuevo.';
     } elseif ($existingEnrollment) {
-        $errors[] = 'Ya realizaste una inscripción de Kid Escolar; no puedes enviarla de nuevo.';
+        $errors[] = 'Ya realizaste una inscripción de Kit Escolar; no puedes enviarla de nuevo.';
     } else {
         $adultDocument = $_POST['documento_responsable'] ?? '';
         $form['documento_responsable'] = is_string($adultDocument) ? trim($adultDocument) : '';
@@ -68,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $validatedChildren = [];
         $submittedDocuments = [];
         $existingDocument = $pdo->prepare(
-            'SELECT 1 FROM kid_escolar_menores WHERE documento_identidad = ? LIMIT 1'
+            'SELECT 1 FROM kit_escolar_menores WHERE documento_identidad = ? LIMIT 1'
         );
         $validDate = static function (string $value): bool {
             $date = DateTimeImmutable::createFromFormat('!Y-m-d', $value);
@@ -139,7 +139,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             try {
                 $pdo->beginTransaction();
                 $insertEnrollment = $pdo->prepare(
-                    'INSERT INTO kid_escolar_inscripciones
+                    'INSERT INTO kit_escolar_inscripciones
                         (id_usuario, documento_identidad, es_responsable)
                      VALUES (?, ?, 1)'
                 );
@@ -147,7 +147,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $enrollmentId = (int) $pdo->lastInsertId();
 
                 $insertChild = $pdo->prepare(
-                    'INSERT INTO kid_escolar_menores
+                    'INSERT INTO kit_escolar_menores
                         (id_inscripcion, documento_identidad, nombre, apellidos, fecha_nacimiento, grado)
                      VALUES (?, ?, ?, ?, ?, ?)'
                 );
@@ -162,15 +162,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ]);
                 }
                 $pdo->commit();
-                flash('success', 'La inscripción de Kid Escolar se guardó correctamente.');
-                redirect('modules/kid_escolar/index.php');
+                flash('success', 'La inscripción de Kit Escolar se guardó correctamente.');
+                redirect('modules/kit_escolar/index.php');
             } catch (PDOException $e) {
                 if ($pdo->inTransaction()) {
                     $pdo->rollBack();
                 }
                 $databaseMessage = (string) ($e->errorInfo[2] ?? '');
-                if (strpos($databaseMessage, 'uq_kid_escolar_inscripciones_usuario') !== false) {
-                    $errors[] = 'Ya realizaste una inscripción de Kid Escolar; no puedes enviarla de nuevo.';
+                if (strpos($databaseMessage, 'uq_Kit_escolar_inscripciones_usuario') !== false) {
+                    $errors[] = 'Ya realizaste una inscripción de Kit Escolar; no puedes enviarla de nuevo.';
                 } elseif ((int) ($e->errorInfo[1] ?? 0) === 1062) {
                     $errors[] = 'Uno de los menores ya está registrado con esa identificación.';
                 } else {
@@ -194,14 +194,14 @@ if ($oldChildrenJson === false) {
     throw new RuntimeException('No se pudieron preparar los datos del formulario.');
 }
 
-$pageTitle = 'Kid Escolar';
+$pageTitle = 'Kit Escolar';
 require_once __DIR__ . '/../../includes/header.php';
 require_once __DIR__ . '/../../includes/navbar.php';
 ?>
 
 <div class="container py-4">
     <?= back_button('modules/calendar/index.php') ?>
-    <h1 class="h3 mb-3">🎒 Kid Escolar</h1>
+    <h1 class="h3 mb-3">🎒 Kit Escolar</h1>
     <div class="card mm-card shadow-sm">
         <div class="card-body">
             <div class="mb-4"><?= nl2br(e($config['texto_informativo'])) ?></div>
@@ -221,7 +221,7 @@ require_once __DIR__ . '/../../includes/navbar.php';
 
             <?php if ($existingEnrollment): ?>
                 <div class="alert alert-success">
-                    Ya completaste tu inscripción de Kid Escolar. No puedes enviarla de nuevo.
+                    Ya completaste tu inscripción de Kit Escolar. No puedes enviarla de nuevo.
                 </div>
                 <h2 class="h5">Menores inscritos</h2>
                 <ul class="mb-0">

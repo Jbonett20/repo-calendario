@@ -7,8 +7,8 @@
 
 ## 2. Configuración y acceso del módulo
 
-- [x] 2.1 Crear la gestión administrativa de Kid Escolar para editar texto, fechas y rango transición–11.º; validar entradas y protegerla con `require_admin()` y CSRF, y verificar rechazo de rangos/fechas inválidos.
-- [x] 2.2 Integrar Kid Escolar con `modulos`, `permisos_modulos` y la navegación; usar el interruptor de módulos existente como estado visible/activo, y comprobar que el enlace y las rutas respetan ese estado y las fechas.
+- [x] 2.1 Crear la gestión administrativa de Kit Escolar para editar texto, fechas y rango transición–11.º; validar entradas y protegerla con `require_admin()` y CSRF, y verificar rechazo de rangos/fechas inválidos.
+- [x] 2.2 Integrar Kit Escolar con `modulos`, `permisos_modulos` y la navegación; usar el interruptor de módulos existente como estado visible/activo, y comprobar que el enlace y las rutas respetan ese estado y las fechas.
 
 ## 3. Inscripción de usuarios
 
@@ -23,4 +23,4 @@
 ## 5. Validación integrada y tutorial
 
 - [x] 5.1 Ejecutar `php -l` sobre los PHP nuevos y modificados, importar/aplicar el esquema en una base de prueba y completar pruebas de inscripción, configuración, seguridad y calendario; corregir cualquier fallo antes de grabar.
-- [x] 5.2 Grabar y entregar un MP4 usando datos ficticios que explique crear cuenta, iniciar sesión y completar Kid Escolar; incluir las reglas vigentes de usuario (sin espacios, tildes ni ñ; admite letras ASCII, números, punto, guion y guion bajo), edad mínima y contraseña, y verificar que el video se reproduce y no revela datos reales.
+- [x] 5.2 Grabar y entregar un MP4 usando datos ficticios que explique crear cuenta, iniciar sesión y completar Kit Escolar; incluir las reglas vigentes de usuario (sin espacios, tildes ni ñ; admite letras ASCII, números, punto, guion y guion bajo), edad mínima y contraseña, y verificar que el video se reproduce y no revela datos reales.

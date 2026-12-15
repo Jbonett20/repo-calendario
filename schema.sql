@@ -20,9 +20,9 @@ USE `monchomania`;
 -- 1. Tabla: roles
 -- -----------------------------------------------------
 DROP TABLE IF EXISTS `permisos_modulos`;
-DROP TABLE IF EXISTS `kid_escolar_menores`;
-DROP TABLE IF EXISTS `kid_escolar_inscripciones`;
-DROP TABLE IF EXISTS `kid_escolar_config`;
+DROP TABLE IF EXISTS `kit_escolar_menores`;
+DROP TABLE IF EXISTS `kit_escolar_inscripciones`;
+DROP TABLE IF EXISTS `kit_escolar_config`;
 DROP TABLE IF EXISTS `notificaciones`;
 DROP TABLE IF EXISTS `eventos`;
 DROP TABLE IF EXISTS `cumple_comentarios_likes`;
@@ -75,9 +75,9 @@ CREATE TABLE `usuarios` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -----------------------------------------------------
--- Kid Escolar: configuración, inscripciones y menores
+-- Kit Escolar: configuración, inscripciones y menores
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `kid_escolar_config` (
+CREATE TABLE IF NOT EXISTS `kit_escolar_config` (
   `id`             TINYINT UNSIGNED NOT NULL,
   `texto_informativo` TEXT          NOT NULL,
   `fecha_inicio`   DATE             DEFAULT NULL,
@@ -87,19 +87,19 @@ CREATE TABLE IF NOT EXISTS `kid_escolar_config` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS `kid_escolar_inscripciones` (
+CREATE TABLE IF NOT EXISTS `kit_escolar_inscripciones` (
   `id`                  INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `id_usuario`          INT UNSIGNED NOT NULL,
   `documento_identidad` VARCHAR(40)  NOT NULL COMMENT 'Identificación del adulto responsable',
   `es_responsable`      TINYINT(1)   NOT NULL,
   `fecha_creacion`      TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uq_kid_escolar_inscripciones_usuario` (`id_usuario`),
-  CONSTRAINT `fk_kid_escolar_inscripciones_usuario` FOREIGN KEY (`id_usuario`)
+  UNIQUE KEY `uq_Kit_escolar_inscripciones_usuario` (`id_usuario`),
+  CONSTRAINT `fk_Kit_escolar_inscripciones_usuario` FOREIGN KEY (`id_usuario`)
     REFERENCES `usuarios` (`id`) ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS `kid_escolar_menores` (
+CREATE TABLE IF NOT EXISTS `kit_escolar_menores` (
   `id`                  INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `id_inscripcion`      INT UNSIGNED NOT NULL,
   `documento_identidad` VARCHAR(40)  NOT NULL COMMENT 'Único para evitar inscribir al mismo menor más de una vez',
@@ -108,14 +108,14 @@ CREATE TABLE IF NOT EXISTS `kid_escolar_menores` (
   `fecha_nacimiento`    DATE         NOT NULL,
   `grado`               TINYINT UNSIGNED NOT NULL COMMENT '0=Transición, 1-11=grados',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uq_kid_escolar_menores_documento` (`documento_identidad`),
-  KEY `idx_kid_escolar_menores_inscripcion` (`id_inscripcion`),
-  KEY `idx_kid_escolar_menores_grado` (`grado`),
-  CONSTRAINT `fk_kid_escolar_menores_inscripcion` FOREIGN KEY (`id_inscripcion`)
-    REFERENCES `kid_escolar_inscripciones` (`id`) ON UPDATE CASCADE ON DELETE CASCADE
+  UNIQUE KEY `uq_Kit_escolar_menores_documento` (`documento_identidad`),
+  KEY `idx_Kit_escolar_menores_inscripcion` (`id_inscripcion`),
+  KEY `idx_Kit_escolar_menores_grado` (`grado`),
+  CONSTRAINT `fk_Kit_escolar_menores_inscripcion` FOREIGN KEY (`id_inscripcion`)
+    REFERENCES `kit_escolar_inscripciones` (`id`) ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT IGNORE INTO `kid_escolar_config`
+INSERT IGNORE INTO `kit_escolar_config`
   (`id`, `texto_informativo`, `fecha_inicio`, `fecha_fin`, `grado_minimo`, `grado_maximo`)
 VALUES
   (1, '', NULL, NULL, 0, 11);
@@ -391,9 +391,9 @@ INSERT INTO `permisos_modulos` (`id_rol`, `id_modulo`, `visible`) VALUES
 INSERT INTO `permisos_modulos` (`id_rol`, `id_modulo`, `visible`) VALUES
   (2, 1, 1), (2, 2, 1), (2, 3, 1), (2, 4, 0), (2, 5, 0), (2, 6, 1);
 
--- Kid Escolar queda oculto para usuarios hasta que el superadministrador lo active.
+-- Kit Escolar queda oculto para usuarios hasta que el superadministrador lo active.
 INSERT INTO `modulos` (`nombre`, `clave_modulo`, `descripcion`) VALUES
-  ('Kid Escolar', 'kid-escolar', 'Inscripción de menores a cargo')
+  ('Kit Escolar', 'kit-escolar', 'Inscripción de menores a cargo')
 ON DUPLICATE KEY UPDATE
   `nombre` = VALUES(`nombre`),
   `descripcion` = VALUES(`descripcion`);
@@ -402,7 +402,7 @@ INSERT INTO `permisos_modulos` (`id_rol`, `id_modulo`, `visible`)
 SELECT r.`id`, m.`id`, CASE r.`nombre_rol` WHEN 'superadmin' THEN 1 ELSE 0 END
   FROM `roles` r
   CROSS JOIN `modulos` m
- WHERE m.`clave_modulo` = 'kid-escolar'
+ WHERE m.`clave_modulo` = 'kit-escolar'
    AND r.`nombre_rol` IN ('superadmin', 'usuario')
    AND NOT EXISTS (
      SELECT 1

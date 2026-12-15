@@ -2,11 +2,11 @@
 
 ## Purpose
 
-Kid Escolar administra las inscripciones de menores a cargo de usuarios de la comunidad, con disponibilidad y grados configurados por el superadministrador y sin exponer los cumpleaños infantiles en el calendario público.
+Kit Escolar administra las inscripciones de menores a cargo de usuarios de la comunidad, con disponibilidad y grados configurados por el superadministrador y sin exponer los cumpleaños infantiles en el calendario público.
 
 ## ADDED Requirements
 
-### Requirement: El superadministrador configura Kid Escolar
+### Requirement: El superadministrador configura Kit Escolar
 El sistema MUST permitir al superadministrador editar el texto informativo, activar u ocultar el módulo, definir las fechas de apertura y cierre de inscripciones y establecer los grados habilitados. El sistema MUST rechazar configuraciones con fechas invertidas o un rango de grados inválido.
 
 #### Scenario: Configuración válida
@@ -17,8 +17,8 @@ El sistema MUST permitir al superadministrador editar el texto informativo, acti
 - **WHEN** el superadministrador intenta guardar una fecha final anterior a la inicial o un rango de grados inválido
 - **THEN** el sistema informa el error y no reemplaza la configuración válida existente
 
-### Requirement: Disponibilidad de Kid Escolar
-El sistema MUST mostrar Kid Escolar a los usuarios normales solo cuando esté habilitado y la fecha actual esté dentro del periodo configurado, incluidos sus extremos. El sistema MUST impedir el envío de nuevas inscripciones fuera de ese periodo, aunque se intente acceder directamente al formulario.
+### Requirement: Disponibilidad de Kit Escolar
+El sistema MUST mostrar Kit Escolar a los usuarios normales solo cuando esté habilitado y la fecha actual esté dentro del periodo configurado, incluidos sus extremos. El sistema MUST impedir el envío de nuevas inscripciones fuera de ese periodo, aunque se intente acceder directamente al formulario.
 
 #### Scenario: Módulo disponible
 - **WHEN** el módulo está habilitado y la fecha actual está dentro del periodo configurado
@@ -29,7 +29,7 @@ El sistema MUST mostrar Kid Escolar a los usuarios normales solo cuando esté ha
 - **THEN** el usuario normal no ve el acceso y no puede enviar una inscripción nueva
 
 ### Requirement: Inscripción de menores a cargo
-El sistema MUST permitir que un usuario autenticado confirme ser padre, madre o responsable, capture obligatoriamente su identificación y registre una sola vez la cantidad indicada de menores con identificación, nombre, apellidos, fecha de nacimiento y grado habilitado. La identificación de cada menor MUST ser única entre todas las inscripciones y cada cuenta MUST tener como máximo una inscripción. El nombre del adulto MUST proceder de su cuenta y no podrá ser reemplazado desde este formulario. Kid Escolar MUST usar la cuenta autenticada existente y MUST NOT crear cuentas, sesiones ni contraseñas para los menores.
+El sistema MUST permitir que un usuario autenticado confirme ser padre, madre o responsable, capture obligatoriamente su identificación y registre una sola vez la cantidad indicada de menores con identificación, nombre, apellidos, fecha de nacimiento y grado habilitado. La identificación de cada menor MUST ser única entre todas las inscripciones y cada cuenta MUST tener como máximo una inscripción. El nombre del adulto MUST proceder de su cuenta y no podrá ser reemplazado desde este formulario. Kit Escolar MUST usar la cuenta autenticada existente y MUST NOT crear cuentas, sesiones ni contraseñas para los menores.
 
 #### Scenario: Inscripción válida
 - **WHEN** un usuario autenticado confirma que es responsable, proporciona su identificación y completa los datos de cada menor con identificación única y grados permitidos
@@ -52,21 +52,21 @@ El sistema MUST permitir que un usuario autenticado confirme ser padre, madre o 
 - **THEN** el sistema rechaza la inscripción y no guarda datos parciales
 
 ### Requirement: Privacidad de nacimientos infantiles
-El sistema MUST mantener las fechas de nacimiento registradas en Kid Escolar fuera de las fuentes de datos y vistas del calendario de cumpleaños.
+El sistema MUST mantener las fechas de nacimiento registradas en Kit Escolar fuera de las fuentes de datos y vistas del calendario de cumpleaños.
 
 #### Scenario: Consulta del calendario
 - **WHEN** se consultan los cumpleaños del calendario
-- **THEN** solo se muestran los cumpleaños de usuarios que ya están incluidos en el calendario y nunca los menores registrados en Kid Escolar
+- **THEN** solo se muestran los cumpleaños de usuarios que ya están incluidos en el calendario y nunca los menores registrados en Kit Escolar
 
 ### Requirement: Consulta administrativa de inscripciones
 El sistema MUST permitir exclusivamente al superadministrador consultar todas las inscripciones guardadas, ver los datos asociados del adulto y el detalle de sus menores, y obtener un conteo de menores por grado. Cerrar el periodo o deshabilitar el módulo MUST NOT borrar las inscripciones existentes.
 
 #### Scenario: Superadministrador consulta los registros
-- **WHEN** el superadministrador abre la gestión de Kid Escolar
+- **WHEN** el superadministrador abre la gestión de Kit Escolar
 - **THEN** puede consultar cada inscripción, la identificación y nombre de la cuenta responsable, la identificación y detalle de menores, y los conteos por grado
 
 #### Scenario: Usuario normal intenta consultar la administración
-- **WHEN** un usuario sin rol de superadministrador abre directamente una ruta administrativa de Kid Escolar
+- **WHEN** un usuario sin rol de superadministrador abre directamente una ruta administrativa de Kit Escolar
 - **THEN** el sistema deniega el acceso sin revelar datos de inscripciones
 
 #### Scenario: Inscripciones existentes tras el cierre

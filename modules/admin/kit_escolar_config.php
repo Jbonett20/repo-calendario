@@ -1,16 +1,21 @@
 <?php
 /**
- * Configuración de Kid Escolar (solo superadmin).
+ * Configuración de Kit Escolar (solo superadmin).
  */
 require_once __DIR__ . '/../../includes/auth_middleware.php';
 require_admin();
 
 $pdo = Database::connection();
-$stmt = $pdo->prepare('SELECT * FROM kid_escolar_config WHERE id = 1 LIMIT 1');
+$pdo->exec(
+    "INSERT IGNORE INTO kit_escolar_config
+        (id, texto_informativo, fecha_inicio, fecha_fin, grado_minimo, grado_maximo)
+     VALUES (1, '', NULL, NULL, 0, 11)"
+);
+$stmt = $pdo->prepare('SELECT * FROM kit_escolar_config WHERE id = 1 LIMIT 1');
 $stmt->execute();
 $config = $stmt->fetch();
 if (!$config) {
-    throw new RuntimeException('No existe la configuración inicial de Kid Escolar en la base de datos.');
+    throw new RuntimeException('No existe la configuración inicial de Kit Escolar en la base de datos.');
 }
 
 $form = [
@@ -80,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if (!$errors) {
             $update = $pdo->prepare(
-                'UPDATE kid_escolar_config
+                'UPDATE kit_escolar_config
                     SET texto_informativo = ?, fecha_inicio = ?, fecha_fin = ?,
                         grado_minimo = ?, grado_maximo = ?
                   WHERE id = 1'
@@ -104,17 +109,17 @@ $stmt = $pdo->prepare(
       WHERE m.clave_modulo = ?
       LIMIT 1'
 );
-$stmt->execute(['kid-escolar']);
+$stmt->execute(['kit-escolar']);
 $visibleForUsers = (int) $stmt->fetchColumn() === 1;
 
-$pageTitle = 'Configuración de Kid Escolar';
+$pageTitle = 'Configuración de Kit Escolar';
 require_once __DIR__ . '/../../includes/header.php';
 require_once __DIR__ . '/../../includes/navbar.php';
 ?>
 
 <div class="container py-4">
     <?= back_button('modules/calendar/index.php') ?>
-    <h1 class="h3 mb-2">🎒 Configuración de Kid Escolar</h1>
+    <h1 class="h3 mb-2">🎒 Configuración de Kit Escolar</h1>
     <p class="text-muted mb-4">
         Define las instrucciones, el periodo de inscripción y los grados disponibles.
         El acceso de usuarios se controla desde
@@ -135,7 +140,7 @@ require_once __DIR__ . '/../../includes/navbar.php';
     <?php endif; ?>
 
     <div class="alert alert-info">
-        Kid Escolar está actualmente <strong><?= $visibleForUsers ? 'visible' : 'oculto' ?></strong>
+        Kit Escolar está actualmente <strong><?= $visibleForUsers ? 'visible' : 'oculto' ?></strong>
         para los usuarios. Si las fechas están vacías, no se aceptarán inscripciones.
     </div>
 
