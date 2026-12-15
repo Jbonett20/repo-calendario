@@ -2,9 +2,9 @@
 
 ## Context
 
-La aplicación usa PHP con PDO y MySQL/MariaDB. El acceso a módulos se muestra mediante `includes/navbar.php`, los permisos por rol se guardan en `modulos` y `permisos_modulos`, y las rutas internas usan `includes/auth_middleware.php`; las pantallas administrativas llaman a `require_admin()`. El esquema inicial está en `schema.sql`. El calendario consulta los usuarios y no debe incorporar las tablas de Kid Escolar.
+La aplicación usa PHP con PDO y MySQL/MariaDB. El acceso a módulos se muestra mediante `includes/navbar.php`, los permisos por rol se guardan en `modulos` y `permisos_modulos`, y las rutas internas usan `includes/auth_middleware.php`; las pantallas administrativas llaman a `require_admin()`. El esquema inicial está en `schema.sql`. El calendario consulta los usuarios y no debe incorporar las tablas de Kit Escolar.
 
-Ver `proposal.md` para la motivación y `specs/kid-escolar/spec.md` para el contrato funcional.
+Ver `proposal.md` para la motivación y `specs/kit-escolar/spec.md` para el contrato funcional.
 
 ## Goals / Non-Goals
 
@@ -22,7 +22,7 @@ Ver `proposal.md` para la motivación y `specs/kid-escolar/spec.md` para el cont
 
 ## Decisions
 
-1. **Mantener el acceso por el sistema de módulos existente.** Registrar `kid-escolar` en `modulos` y sus permisos para ambos roles; el superadministrador conserva acceso administrativo y el permiso del usuario normal controla su enlace. La fecha y el estado de inscripción se verifican también en servidor en cada acceso y envío: ocultar un enlace no protege una URL directa. Se evita crear un segundo mecanismo general de roles.
+1. **Mantener el acceso por el sistema de módulos existente.** Registrar `kit-escolar` en `modulos` y sus permisos para ambos roles; el superadministrador conserva acceso administrativo y el permiso del usuario normal controla su enlace. La fecha y el estado de inscripción se verifican también en servidor en cada acceso y envío: ocultar un enlace no protege una URL directa. Se evita crear un segundo mecanismo general de roles.
 
 2. **Guardar configuración e inscripciones en tablas separadas dentro de `schema.sql`.** Añadir una fila de configuración identificable y tablas relacionadas para la inscripción del adulto (FK a `usuarios`, número de identificación, confirmación de responsabilidad y marcas de tiempo) y sus menores (identificación, nombre, apellidos, fecha de nacimiento y grado). El número de menores se deriva de las filas relacionadas, evitando conteos duplicados. Las claves foráneas preservan la relación y la configuración no se borra al cerrar el periodo.
 
@@ -30,15 +30,15 @@ Ver `proposal.md` para la motivación y `specs/kid-escolar/spec.md` para el cont
 
    El catálogo de grados será ordenado y estable: transición y grados 1.º a 11.º; el administrador elige los extremos del rango. Los valores del formulario y del servidor se validan contra el catálogo y el rango guardado, no contra valores libres enviados por el navegador.
 
-3. **Vincular al adulto con la sesión, no con campos editables.** Usar la cuenta ya autenticada de la plataforma; Kid Escolar no crea usuarios, sesiones ni contraseñas. Tomar ID, nombre y apellidos de `current_user()`; solicitar el número de identificación porque `usuarios` actualmente no tiene ese dato. Solicitar y validar en el servidor la identificación de cada menor. Cada cuenta tendrá una sola inscripción; guardar la identificación del adulto y todas las filas infantiles en una transacción PDO: cualquier dato inválido, identificación repetida, segundo envío o error de escritura cancela la operación completa.
+3. **Vincular al adulto con la sesión, no con campos editables.** Usar la cuenta ya autenticada de la plataforma; Kit Escolar no crea usuarios, sesiones ni contraseñas. Tomar ID, nombre y apellidos de `current_user()`; solicitar el número de identificación porque `usuarios` actualmente no tiene ese dato. Solicitar y validar en el servidor la identificación de cada menor. Cada cuenta tendrá una sola inscripción; guardar la identificación del adulto y todas las filas infantiles en una transacción PDO: cualquier dato inválido, identificación repetida, segundo envío o error de escritura cancela la operación completa.
 
-4. **Dejar los nacimientos infantiles fuera del calendario.** El calendario existente trabaja con `usuarios.fecha_nacimiento`; los menores viven exclusivamente en las tablas nuevas. No se modificarán las consultas de cumpleaños para unirlas con Kid Escolar.
+4. **Dejar los nacimientos infantiles fuera del calendario.** El calendario existente trabaja con `usuarios.fecha_nacimiento`; los menores viven exclusivamente en las tablas nuevas. No se modificarán las consultas de cumpleaños para unirlas con Kit Escolar.
 
 5. **Proteger gestión y lectura de datos.** Aplicar `require_admin()` en las pantallas administrativas, middleware en las pantallas autenticadas, tokens CSRF en cambios y formularios, consultas preparadas y escape de salida. Los usuarios solo envían datos asociados a su propia sesión; nunca determinan el ID del adulto por un campo del formulario.
 
-6. **Actualizar el esquema sin borrar datos existentes.** Incluir las definiciones de Kid Escolar en `schema.sql` para instalaciones nuevas y facilitar una aplicación aditiva de esas mismas definiciones para instalaciones existentes. No volver a importar el archivo completo en una base poblada: su sección actual de `DROP TABLE` reconstruye tablas y podría borrar datos.
+6. **Actualizar el esquema sin borrar datos existentes.** Incluir las definiciones de Kit Escolar en `schema.sql` para instalaciones nuevas y facilitar una aplicación aditiva de esas mismas definiciones para instalaciones existentes. No volver a importar el archivo completo en una base poblada: su sección actual de `DROP TABLE` reconstruye tablas y podría borrar datos.
 
-7. **Crear el tutorial con datos ficticios.** Grabar en MP4 un recorrido por registro de cuenta, inicio de sesión y Kid Escolar. Explicar las reglas reales del nombre de usuario (3–50 caracteres; letras ASCII y números, con punto, guion o guion bajo; sin espacios, tildes ni ñ), el mínimo de 18 años y contraseña de 6 caracteres, comprobados en `modules/auth/register.php`. No mostrar credenciales, datos reales ni secretos de configuración.
+7. **Crear el tutorial con datos ficticios.** Grabar en MP4 un recorrido por registro de cuenta, inicio de sesión y Kit Escolar. Explicar las reglas reales del nombre de usuario (3–50 caracteres; letras ASCII y números, con punto, guion o guion bajo; sin espacios, tildes ni ñ), el mínimo de 18 años y contraseña de 6 caracteres, comprobados en `modules/auth/register.php`. No mostrar credenciales, datos reales ni secretos de configuración.
 
 ## Risks / Trade-offs
 
@@ -51,8 +51,8 @@ Ver `proposal.md` para la motivación y `specs/kid-escolar/spec.md` para el cont
 ## Migration Plan
 
 1. Añadir a `schema.sql` las tablas y semillas para instalación nueva, cuidando el orden de claves foráneas y las reglas de recreación del esquema.
-2. Para una instalación existente, respaldar la base de datos y aplicar solamente las sentencias aditivas de Kid Escolar incluidas en `schema.sql`; no reimportar el archivo entero. Si una versión previa ya creó la tabla de inscripciones sin unicidad por usuario, resolver duplicados antes de agregar el índice único.
+2. Para una instalación existente, respaldar la base de datos y aplicar solamente las sentencias aditivas de Kit Escolar incluidas en `schema.sql`; no reimportar el archivo entero. Si una versión previa ya creó la tabla de inscripciones sin unicidad por usuario, resolver duplicados antes de agregar el índice único.
 3. Desplegar las páginas PHP y comprobar permisos, fechas y formulario en una base de pruebas antes de habilitar el módulo.
-4. Dejar Kid Escolar oculto hasta configurar texto, fechas y rango de grados; revisar una inscripción de prueba y su consulta administrativa.
+4. Dejar Kit Escolar oculto hasta configurar texto, fechas y rango de grados; revisar una inscripción de prueba y su consulta administrativa.
 5. Publicar el MP4 una vez validado el flujo.
 6. Para revertir, ocultar y deshabilitar el módulo primero. No borrar las tablas con inscripciones sin una decisión explícita de retención y respaldo.

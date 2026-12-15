@@ -64,12 +64,12 @@ Documento de apoyo para producir un video explicativo. Cada sección trae el tex
 
 ---
 
-## Sección 4 — Completar Kid Escolar
+## Sección 4 — Completar Kit Escolar
 
-**Imagen:** ![Sección 4: completar Kid Escolar](04-kid-escolar.png)
+**Imagen:** ![Sección 4: completar Kit Escolar](04-kit-escolar.png)
 
 **Narración sugerida:**
-> Kid Escolar sirve para inscribir a tus hijos o menores a cargo. Primero confirma que eres padre, madre o responsable e ingresa tu identificación. Luego indica cuántos menores vas a registrar y completa cada ficha: identificación obligatoria y única, nombre, apellidos, fecha de nacimiento y grado permitido. Si tienes dos hijos, seleccionas dos y llenas las dos fichas en el mismo formulario. No se crean cuentas ni contraseñas para los menores.
+> Kit Escolar sirve para inscribir a tus hijos o menores a cargo. Primero confirma que eres padre, madre o responsable e ingresa tu identificación. Luego indica cuántos menores vas a registrar y completa cada ficha: identificación obligatoria y única, nombre, apellidos, fecha de nacimiento y grado permitido. Si tienes dos hijos, seleccionas dos y llenas las dos fichas en el mismo formulario. No se crean cuentas ni contraseñas para los menores.
 
 **Puntos clave en pantalla:**
 - Confirmación de responsabilidad e identificación del adulto.
@@ -114,7 +114,7 @@ Documento de apoyo para producir un video explicativo. Cada sección trae el tex
 | 1 | Crear la cuenta | `01-registro.png` | 10 s |
 | 2 | Iniciar sesión | `02-inicio-sesion.png` | 8 s |
 | 3 | Módulos del usuario | `03-modulos.png` | 10 s |
-| 4 | Completar Kid Escolar | `04-kid-escolar.png` | 14 s |
+| 4 | Completar Kit Escolar | `04-kit-escolar.png` | 14 s |
 | 5 | Revisar y enviar | `05-envio.png` | 8 s |
 | 6 | Confirmación | `06-confirmacion.png` | 8 s |
 

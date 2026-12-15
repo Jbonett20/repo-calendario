@@ -1,35 +1,35 @@
 <?php
 
-function kid_escolar_config(): array
+function kit_escolar_config(): array
 {
-    $stmt = Database::connection()->prepare('SELECT * FROM kid_escolar_config WHERE id = 1 LIMIT 1');
+    $stmt = Database::connection()->prepare('SELECT * FROM kit_escolar_config WHERE id = 1 LIMIT 1');
     $stmt->execute();
     $config = $stmt->fetch();
     if (!$config) {
-        throw new RuntimeException('No existe la configuración inicial de Kid Escolar en la base de datos.');
+        throw new RuntimeException('No existe la configuración inicial de Kit Escolar en la base de datos.');
     }
 
     return $config;
 }
 
-function kid_escolar_is_available(?array $config = null): bool
+function kit_escolar_is_available(?array $config = null): bool
 {
-    if (!module_is_visible('kid-escolar')) {
+    if (!module_is_visible('kit-escolar')) {
         return false;
     }
 
     if ($config === null) {
         try {
-            $config = kid_escolar_config();
+            $config = kit_escolar_config();
         } catch (PDOException $error) {
             if ($error->getCode() !== '42S02' && ($error->errorInfo[1] ?? null) !== 1146) {
                 throw $error;
             }
 
-            error_log('Kid Escolar no está disponible: falta aplicar la migración de su esquema.');
+            error_log('Kit Escolar no está disponible: falta aplicar la migración de su esquema.');
             return false;
         } catch (RuntimeException $error) {
-            error_log('Kid Escolar no está disponible: ' . $error->getMessage());
+            error_log('Kit Escolar no está disponible: ' . $error->getMessage());
             return false;
         }
     }

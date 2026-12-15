@@ -16,24 +16,24 @@ if ($exportFormat === 'excel') {
                 u.apellidos AS apellidos_responsable,
                 i.documento_identidad AS documento_responsable,
                 i.fecha_creacion
-           FROM kid_escolar_menores m
-           JOIN kid_escolar_inscripciones i ON i.id = m.id_inscripcion
+           FROM kit_escolar_menores m
+           JOIN kit_escolar_inscripciones i ON i.id = m.id_inscripcion
            JOIN usuarios u ON u.id = i.id_usuario
           ORDER BY i.fecha_creacion DESC, i.id DESC, m.id ASC'
     );
 
     header('Content-Type: text/csv; charset=UTF-8');
-    header('Content-Disposition: attachment; filename="kid-escolar-menores-' . date('Ymd') . '.csv"');
+    header('Content-Disposition: attachment; filename="kit-escolar-menores-' . date('Ymd') . '.csv"');
     header('Cache-Control: no-store, private');
     header('X-Content-Type-Options: nosniff');
 
     $output = fopen('php://output', 'wb');
     if ($output === false) {
-        throw new RuntimeException('No se pudo iniciar la exportación de Kid Escolar.');
+        throw new RuntimeException('No se pudo iniciar la exportación de Kit Escolar.');
     }
 
     if (fwrite($output, "\xEF\xBB\xBF") !== 3) {
-        throw new RuntimeException('No se pudo escribir el archivo de exportación de Kid Escolar.');
+        throw new RuntimeException('No se pudo escribir el archivo de exportación de Kit Escolar.');
     }
 
     $writeCsvRow = static function ($stream, array $fields): void {
@@ -47,7 +47,7 @@ if ($exportFormat === 'excel') {
         }, $fields);
 
         if (fputcsv($stream, $safeFields, ';', '"', '\\') === false) {
-            throw new RuntimeException('No se pudo escribir una fila de la exportación de Kid Escolar.');
+            throw new RuntimeException('No se pudo escribir una fila de la exportación de Kit Escolar.');
         }
     };
 
@@ -88,7 +88,7 @@ $registration = null;
 $children = [];
 $gradeCounts = $pdo->query(
     'SELECT grado, COUNT(*) AS cantidad
-       FROM kid_escolar_menores
+       FROM kit_escolar_menores
       GROUP BY grado
       ORDER BY grado'
 )->fetchAll();
@@ -100,7 +100,7 @@ if ($registrationId !== null) {
         $stmt = $pdo->prepare(
             'SELECT i.id, i.documento_identidad, i.es_responsable, i.fecha_creacion,
                     u.nombre, u.apellidos, u.usuario
-               FROM kid_escolar_inscripciones i
+               FROM kit_escolar_inscripciones i
                JOIN usuarios u ON u.id = i.id_usuario
               WHERE i.id = ?
               LIMIT 1'
@@ -110,7 +110,7 @@ if ($registrationId !== null) {
         if ($registration) {
             $stmt = $pdo->prepare(
                 'SELECT documento_identidad, nombre, apellidos, fecha_nacimiento, grado
-                   FROM kid_escolar_menores
+                   FROM kit_escolar_menores
                   WHERE id_inscripcion = ?
                   ORDER BY id'
             );
@@ -127,31 +127,31 @@ if ($registrationId === null) {
     $registrations = $pdo->query(
         'SELECT i.id, i.documento_identidad, i.fecha_creacion,
                 u.nombre, u.apellidos, u.usuario, COUNT(m.id) AS cantidad_menores
-           FROM kid_escolar_inscripciones i
+           FROM kit_escolar_inscripciones i
            JOIN usuarios u ON u.id = i.id_usuario
-           LEFT JOIN kid_escolar_menores m ON m.id_inscripcion = i.id
+           LEFT JOIN kit_escolar_menores m ON m.id_inscripcion = i.id
           GROUP BY i.id, i.documento_identidad, i.fecha_creacion,
                    u.nombre, u.apellidos, u.usuario
           ORDER BY i.fecha_creacion DESC, i.id DESC'
     )->fetchAll();
 }
 
-$pageTitle = 'Registros de Kid Escolar';
+$pageTitle = 'Registros de Kit Escolar';
 require_once __DIR__ . '/../../includes/header.php';
 require_once __DIR__ . '/../../includes/navbar.php';
 ?>
 
 <div class="container py-4">
     <?= back_button('modules/calendar/index.php') ?>
-    <h1 class="h3 mb-4">🎒 Registros de Kid Escolar</h1>
+    <h1 class="h3 mb-4">🎒 Registros de Kit Escolar</h1>
 
     <?php if ($registrationId !== null && !$registration): ?>
         <div class="alert alert-warning">No se encontró la inscripción solicitada.</div>
-        <a class="btn btn-outline-primary" href="<?= base_url('modules/admin/kid_escolar_registros.php') ?>">
+        <a class="btn btn-outline-primary" href="<?= base_url('modules/admin/kit_escolar_registros.php') ?>">
             Volver a los registros
         </a>
     <?php elseif ($registration): ?>
-        <a class="btn btn-outline-secondary mb-3" href="<?= base_url('modules/admin/kid_escolar_registros.php') ?>">
+        <a class="btn btn-outline-secondary mb-3" href="<?= base_url('modules/admin/kit_escolar_registros.php') ?>">
             ← Volver a los registros
         </a>
         <div class="card mm-card shadow-sm mb-4">
@@ -200,7 +200,7 @@ require_once __DIR__ . '/../../includes/navbar.php';
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
             <h2 class="h5 mb-0">Menores por grado</h2>
             <a class="btn btn-outline-success"
-               href="<?= base_url('modules/admin/kid_escolar_registros.php?export=excel') ?>">
+               href="<?= base_url('modules/admin/kit_escolar_registros.php?export=excel') ?>">
                 Descargar Excel compatible (.csv)
             </a>
         </div>
@@ -239,7 +239,7 @@ require_once __DIR__ . '/../../includes/navbar.php';
                             <td><?= e(date('d/m/Y H:i', strtotime($row['fecha_creacion']))) ?></td>
                             <td>
                                 <a class="btn btn-sm btn-outline-primary"
-                                   href="<?= base_url('modules/admin/kid_escolar_registros.php?id=' . (int) $row['id']) ?>">
+                                   href="<?= base_url('modules/admin/kit_escolar_registros.php?id=' . (int) $row['id']) ?>">
                                     Ver detalle
                                 </a>
                             </td>

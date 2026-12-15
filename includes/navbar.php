@@ -3,7 +3,7 @@
  * Barra de navegación principal.
  * Muestra u oculta módulos según rol y configuración.
  */
-require_once __DIR__ . '/../modules/kid_escolar/helpers.php';
+require_once __DIR__ . '/../modules/kit_escolar/helpers.php';
 
 $currentUser = $currentUser ?? (is_logged_in() ? current_user() : null);
 
@@ -55,10 +55,10 @@ if ($currentUser) {
                         </li>
                     <?php endif; ?>
 
-                    <?php if (kid_escolar_is_available()): ?>
+                    <?php if (kit_escolar_is_available()): ?>
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= base_url('modules/kid_escolar/index.php') ?>">
-                                🎒 Kid Escolar
+                            <a class="nav-link" href="<?= base_url('modules/kit_escolar/index.php') ?>">
+                                🎒 Kit Escolar
                             </a>
                         </li>
                     <?php endif; ?>
@@ -72,8 +72,8 @@ if ($currentUser) {
                             <ul class="dropdown-menu">
                                 <li><a class="dropdown-item" href="<?= base_url('modules/admin/users.php') ?>">👥 Gestión de Usuarios</a></li>
                                 <li><a class="dropdown-item" href="<?= base_url('modules/admin/modules_config.php') ?>">🧩 Configuración de Módulos</a></li>
-                                <li><a class="dropdown-item" href="<?= base_url('modules/admin/kid_escolar_config.php') ?>">🎒 Configuración de Kid Escolar</a></li>
-                                <li><a class="dropdown-item" href="<?= base_url('modules/admin/kid_escolar_registros.php') ?>">📋 Registros de Kid Escolar</a></li>
+                                <li><a class="dropdown-item" href="<?= base_url('modules/admin/kit_escolar_config.php') ?>">🎒 Configuración de Kit Escolar</a></li>
+                                <li><a class="dropdown-item" href="<?= base_url('modules/admin/kit_escolar_registros.php') ?>">📋 Registros de Kit Escolar</a></li>
                                 <li><a class="dropdown-item" href="<?= base_url('modules/events/index.php') ?>">📌 Eventos y Reuniones</a></li>
                             </ul>
                         </li>

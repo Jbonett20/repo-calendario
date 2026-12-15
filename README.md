@@ -100,22 +100,22 @@ APP_TIMEZONE=America/Bogota
    - En una base nueva, importa `schema.sql` desde *hPanel → phpMyAdmin → Importar*.
    - En una instalación existente, primero realiza un respaldo. No importes el archivo completo:
      sus instrucciones `DROP TABLE` borrarían las tablas actuales. En phpMyAdmin selecciona la
-     base existente y ejecuta únicamente los bloques de Kid Escolar de `schema.sql`: las tres
-     tablas y la fila inicial de configuración (sección `Kid Escolar: configuración, inscripciones
-     y menores`), y luego las semillas del módulo y sus permisos (sección `Kid Escolar queda
+     base existente y ejecuta únicamente los bloques de Kit Escolar de `schema.sql`: las tres
+     tablas y la fila inicial de configuración (sección `Kit Escolar: configuración, inscripciones
+     y menores`), y luego las semillas del módulo y sus permisos (sección `Kit Escolar queda
      oculto para usuarios...`). Estos bloques usan `CREATE TABLE IF NOT EXISTS` y no reinician
      inscripciones ni permisos que ya existan. El usuario inicia sesión con su cuenta existente;
-     Kid Escolar no crea cuentas ni contraseñas para los menores, y cada cuenta puede inscribirse
-     una sola vez. Si `kid_escolar_inscripciones` ya existía de una versión anterior del módulo,
+     Kit Escolar no crea cuentas ni contraseñas para los menores, y cada cuenta puede inscribirse
+     una sola vez. Si `kit_escolar_inscripciones` ya existía de una versión anterior del módulo,
      comprueba primero que no haya inscripciones duplicadas por usuario:
      ```sql
      SELECT id_usuario, COUNT(*) AS cantidad
-       FROM kid_escolar_inscripciones
+       FROM kit_escolar_inscripciones
       GROUP BY id_usuario
      HAVING COUNT(*) > 1;
      ```
      Resuelve cualquier duplicado antes de ejecutar
-     `ALTER TABLE kid_escolar_inscripciones ADD UNIQUE KEY uq_kid_escolar_inscripciones_usuario (id_usuario);`.
+     `ALTER TABLE kit_escolar_inscripciones ADD UNIQUE KEY uq_Kit_escolar_inscripciones_usuario (id_usuario);`.
      No ejecutes ese `ALTER TABLE` si la tabla acaba de crearse con el bloque actualizado de `schema.sql`.
      El superadministrador puede exportar desde los registros un CSV compatible con Excel, con una fila
      por menor y el usuario y responsable que lo inscribieron.
