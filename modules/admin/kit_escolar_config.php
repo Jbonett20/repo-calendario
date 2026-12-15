@@ -6,6 +6,11 @@ require_once __DIR__ . '/../../includes/auth_middleware.php';
 require_admin();
 
 $pdo = Database::connection();
+$pdo->exec(
+    "INSERT IGNORE INTO kit_escolar_config
+        (id, texto_informativo, fecha_inicio, fecha_fin, grado_minimo, grado_maximo)
+     VALUES (1, '', NULL, NULL, 0, 11)"
+);
 $stmt = $pdo->prepare('SELECT * FROM kit_escolar_config WHERE id = 1 LIMIT 1');
 $stmt->execute();
 $config = $stmt->fetch();
